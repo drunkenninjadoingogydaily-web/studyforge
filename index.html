@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>StudyForge</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090f'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F0A500' stroke-width='2' opacity='0.4'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23F0A500' stroke-width='3'/%3E%3Cpath d='M32 18 L32 32 L42 32' stroke='%2300C9A7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23F0A500'/%3E%3Cpath d='M20 8 L24 4 M44 8 L40 4' stroke='%23F0A500' stroke-width='2' stroke-linecap='round' opacity='0.5'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090f'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23F0A500' stroke-width='3'/%3E%3Cpath d='M32 18 L32 32 L42 32' stroke='%2300C9A7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23F0A500'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════ SETUP ══════ -->
+<div id="setupOverlay">
+  <div class="setup-wrap">
+    <div class="setup-glyph">🎓</div>
+    <div class="setup-brand">StudyForge</div>
+    <p class="setup-sub">Your personal learning command center.<br>Track sessions, stay streaked, earn more.</p>
+    <div class="setup-card">
+      <label class="setup-lbl" for="setupName">What should we call you?</label>
+      <input type="text" id="setupName" class="setup-inp" placeholder="Enter your name..." maxlength="30" autocomplete="off">
+      <button class="setup-btn" id="setupBtn">Begin My Journey →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ LOADING ══════ -->
+<div id="loadingScreen">
+  <div class="load-inner">
+    <div class="load-heatmap" id="loadHeatmap"></div>
+    <div class="load-title" id="loadTitle"></div>
+    <div class="load-welcome" id="loadWelcome"></div>
+    <div class="load-bar-wrap" id="loadBarWrap"><div class="load-bar" id="loadBar"></div></div>
+    <div class="load-status" id="loadStatus">Preparing your workspace...</div>
+  </div>
+</div>
+
+<!-- ══════ APP ══════ -->
+<div id="app">
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="logo-sm"><span class="logo-dot"></span>StudyForge</div>
+    <div class="top-bar-right">
+      <div class="hdr-date" id="hdrDate"></div>
+      <button class="icon-btn" id="btnExport">↓</button>
+      <button class="icon-btn amber-ib" id="btnReport">⊞</button>
+    </div>
+  </header>
+
+  <!-- PAGES -->
+  <main id="pageHost">
+
+    <!-- ── PAGE: HOME ── -->
+    <section class="page active" id="pageHome">
+      <div class="page-scroll">
+
+        <div class="greeting-bar">
+          <div>Welcome back, <strong id="uName">Scholar</strong> 🔥</div>
+          <div id="streakPill" class="streak-pill">0 day streak</div>
+        </div>
+
+        <div class="quote-bar">
+          <span class="qi">❝</span>
+          <div>
+            <div class="quote-text" id="quoteText"></div>
+            <div class="quote-author" id="quoteAuthor"></div>
+          </div>
+        </div>
+
+        <!-- Stats 2x2 -->
+        <div class="stats-grid">
+          <div class="stat-card s-amber">
+            <div class="si">⏱️</div>
+            <div class="sv" id="sHours">0</div>
+            <div class="sl">Study Hours</div>
+            <div class="daily-bar"><div class="daily-fill" id="dailyFill"></div></div>
+            <div class="ssub" id="todayMin">0 min today</div>
+          </div>
+          <div class="stat-card s-teal">
+            <div class="si">🔥</div>
+            <div class="sv" id="sStreak">0</div>
+            <div class="sl">Day Streak</div>
+            <div class="ssub" id="streakSub">days in a row</div>
+          </div>
+          <div class="stat-card s-purple">
+            <div class="si">📅</div>
+            <div class="sv" id="sWeekly">0</div>
+            <div class="sl">This Week</div>
+            <div class="ssub">sessions logged</div>
+          </div>
+          <div class="stat-card s-green">
+            <div class="si">💰</div>
+            <div class="sv" id="sIncome">$0</div>
+            <div class="sl">Side Income</div>
+            <div class="income-row">
+              <input type="number" class="inc-inp" id="incomeInp" placeholder="+$" min="0">
+              <button class="inc-btn" id="btnAddIncome">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer card -->
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title">⏱ Focus Timer</div>
+            <div class="badge amber-b" id="pomoBadge">0 today</div>
+          </div>
+          <div class="timer-modes">
+            <button class="mode-btn active" data-mins="25">Pomodoro</button>
+            <button class="mode-btn" data-mins="5">Short Break</button>
+            <button class="mode-btn" data-mins="15">Long Break</button>
+          </div>
+          <div class="timer-wrap">
+            <div class="timer-clock" id="tClock">25:00</div>
+            <div class="timer-sub" id="tSub">— ready to focus —</div>
+          </div>
+          <div class="timer-controls">
+            <button class="tcbtn tc-side" id="tReset">↺</button>
+            <button class="tcbtn tc-play" id="tPlay">▶</button>
+            <button class="tcbtn tc-side" id="tSkip">⏭</button>
+          </div>
+          <!-- NEW: Ambient sounds -->
+          <div class="ambient-row">
+            <span class="ambient-lbl">🎵 Ambient</span>
+            <div class="ambient-btns">
+              <button class="amb-btn" data-sound="rain">🌧️</button>
+              <button class="amb-btn" data-sound="cafe">☕</button>
+              <button class="amb-btn" data-sound="fire">🔥</button>
+              <button class="amb-btn" data-sound="ocean">🌊</button>
+              <button class="amb-btn" data-sound="white">〰️</button>
+              <button class="amb-btn amb-stop" id="ambStop">■</button>
+            </div>
+          </div>
+          <div class="timer-foot">
+            <span>Today: <strong id="tToday">0</strong></span>
+            <span>All time: <strong id="tTotal">0</strong></span>
+          </div>
+        </div>
+
+        <!-- Session logger -->
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">📝 Log Session</div></div>
+          <div class="fg">
+            <label class="flbl">Subject</label>
+            <select class="fsel" id="lSubject">
+              <option value="">Choose subject...</option>
+              <option value="html">HTML</option>
+              <option value="css">CSS</option>
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="react">React</option>
+              <option value="nodejs">Node.js</option>
+              <option value="database">Database / SQL</option>
+              <option value="client">Client Project</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="flbl">Topic</label>
+            <input type="text" class="finp" id="lTopic" placeholder="e.g. CSS Grid Layout">
+          </div>
+          <div class="fg-row fg">
+            <div>
+              <label class="flbl">Minutes</label>
+              <input type="number" class="finp" id="lDur" min="5" max="600" placeholder="60">
+            </div>
+            <div>
+              <label class="flbl">Date</label>
+              <input type="date" class="finp" id="lDate">
+            </div>
+          </div>
+          <div class="fg">
+            <label class="flbl">Mood</label>
+            <div class="mood-row">
+              <button class="mood-b" data-mood="😫">😫</button>
+              <button class="mood-b" data-mood="😐">😐</button>
+              <button class="mood-b active" data-mood="🙂">🙂</button>
+              <button class="mood-b" data-mood="🤩">🤩</button>
+              <button class="mood-b" data-mood="🚀">🚀</button>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="flbl">Notes</label>
+            <textarea class="ftxt" id="lNotes" placeholder="What did you learn? Any wins or blockers?"></textarea>
+          </div>
+          <button class="btn btn-amber btn-full" id="btnLogSession">✓ Log Session</button>
+        </div>
+
+        <!-- Heatmap -->
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title">🔥 Activity</div>
+            <span class="card-sub-lbl">Last 28 days</span>
+          </div>
+          <div class="hm-grid" id="hmGrid"></div>
+          <div class="hm-legend">
+            <span>Less</span>
+            <div class="leg-cell h0"></div><div class="leg-cell h1"></div>
+            <div class="leg-cell h2"></div><div class="leg-cell h3"></div>
+            <div class="leg-cell h4"></div>
+            <span>More</span>
+          </div>
+        </div>
+
+        <!-- Breakdown -->
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">📊 Subject Breakdown</div></div>
+          <div id="breakdown">
+            <div class="empty"><div class="empty-t">Log sessions to see breakdown.</div></div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">⚡ Quick Stats</div></div>
+          <div>
+            <div class="qs-row"><span class="qs-lbl">Avg session</span><span class="qs-val" id="qsAvg">—</span></div>
+            <div class="qs-row"><span class="qs-lbl">Total sessions</span><span class="qs-val" id="qsTotal">0</span></div>
+            <div class="qs-row"><span class="qs-lbl">Best single day</span><span class="qs-val teal-v" id="qsBest">—</span></div>
+            <div class="qs-row"><span class="qs-lbl">Longest streak</span><span class="qs-val teal-v" id="qsStreak">0 days</span></div>
+            <div class="qs-row"><span class="qs-lbl">Focus sessions</span><span class="qs-val" id="qsPomos">0</span></div>
+          </div>
+        </div>
+
+        <!-- Daily Reflection -->
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">💡 Today's Reflection</div></div>
+          <textarea class="note-area" id="dailyNote" placeholder="Any insight, idea, or thought for today..."></textarea>
+          <button class="btn btn-ghost btn-full" id="btnSaveNote" style="margin-top:0.65rem;">Save Reflection</button>
+        </div>
+
+        <!-- Recent Sessions -->
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title">📚 Recent Sessions</div>
+            <div class="badge teal-b" id="sessBadge">0 total</div>
+          </div>
+          <div class="sess-list" id="sessList">
+            <div class="empty"><div class="empty-i">📖</div><div class="empty-t">No sessions yet. Start tracking!</div></div>
+          </div>
+        </div>
+
+      </div><!-- /page-scroll -->
+    </section>
+
+    <!-- ── PAGE: FLASHCARDS ── -->
+    <section class="page" id="pageFlash">
+      <div class="page-scroll">
+
+        <div class="page-hero">
+          <div class="page-hero-title">🃏 Flashcards</div>
+          <div class="page-hero-sub">Build decks. Study smarter.</div>
+        </div>
+
+        <!-- Deck list -->
+        <div class="card" id="deckListView">
+          <div class="card-hdr">
+            <div class="card-title">Your Decks</div>
+            <button class="badge amber-b btn-bare" id="btnNewDeck">+ New Deck</button>
+          </div>
+          <div id="deckList">
+            <div class="empty"><div class="empty-i">🃏</div><div class="empty-t">No decks yet. Create one!</div></div>
+          </div>
+        </div>
+
+        <!-- New deck form (hidden by default) -->
+        <div class="card" id="newDeckForm" style="display:none;">
+          <div class="card-hdr">
+            <div class="card-title">New Deck</div>
+            <button class="badge btn-bare" id="btnCancelDeck">✕ Cancel</button>
+          </div>
+          <div class="fg">
+            <label class="flbl">Deck Name</label>
+            <input type="text" class="finp" id="deckNameInp" placeholder="e.g. JavaScript Basics" maxlength="50">
+          </div>
+          <div class="fg">
+            <label class="flbl">Color</label>
+            <div class="color-pick" id="colorPick">
+              <button class="cp-btn active" data-color="#F0A500" style="color:#F0A500;">●</button>
+              <button class="cp-btn" data-color="#00C9A7" style="color:#00C9A7;">●</button>
+              <button class="cp-btn" data-color="#3B82F6" style="color:#3B82F6;">●</button>
+              <button class="cp-btn" data-color="#A855F7" style="color:#A855F7;">●</button>
+              <button class="cp-btn" data-color="#EF4444" style="color:#EF4444;">●</button>
+              <button class="cp-btn" data-color="#22C55E" style="color:#22C55E;">●</button>
+            </div>
+          </div>
+          <button class="btn btn-amber btn-full" id="btnCreateDeck">Create Deck</button>
+        </div>
+
+        <!-- Study view (hidden until deck selected) -->
+        <div id="studyView" style="display:none;">
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title" id="studyDeckName">Deck</div>
+              <button class="badge btn-bare" id="btnExitStudy">✕ Exit</button>
+            </div>
+            <div class="study-progress">
+              <div class="sp-bar"><div class="sp-fill" id="spFill"></div></div>
+              <span class="sp-lbl" id="spLbl">0 / 0</span>
+            </div>
+            <div class="flip-scene" id="flipScene">
+              <div class="flip-card" id="flipCard">
+                <div class="flip-front">
+                  <div class="flip-label">QUESTION</div>
+                  <div class="flip-text" id="cardQ">—</div>
+                  <div class="flip-hint">Tap to reveal answer</div>
+                </div>
+                <div class="flip-back">
+                  <div class="flip-label">ANSWER</div>
+                  <div class="flip-text" id="cardA">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="rating-btns" id="ratingBtns" style="display:none;">
+              <button class="rate-btn rate-no" id="rateNo">✗ Missed</button>
+              <button class="rate-btn rate-yes" id="rateYes">✓ Got It</button>
+            </div>
+            <div class="study-result" id="studyResult" style="display:none;">
+              <div class="result-emoji">🎉</div>
+              <div class="result-title">Deck Complete!</div>
+              <div class="result-stats" id="resultStats"></div>
+              <button class="btn btn-amber btn-full" id="btnRestartStudy" style="margin-top:1rem;">Study Again</button>
+            </div>
+          </div>
+
+          <!-- Add card -->
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">+ Add Card</div></div>
+            <div class="fg">
+              <label class="flbl">Question (Front)</label>
+              <textarea class="ftxt" id="cardQInp" placeholder="What is the question?" style="min-height:55px;"></textarea>
+            </div>
+            <div class="fg">
+              <label class="flbl">Answer (Back)</label>
+              <textarea class="ftxt" id="cardAInp" placeholder="What is the answer?" style="min-height:55px;"></textarea>
+            </div>
+            <button class="btn btn-teal btn-full" id="btnAddCard">Add Card</button>
+          </div>
+
+          <!-- Card list in deck -->
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title">Cards in Deck</div>
+              <div class="badge teal-b" id="cardCountBadge">0 cards</div>
+            </div>
+            <div id="cardListEl">
+              <div class="empty"><div class="empty-t">No cards yet.</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── PAGE: PLANNER ── -->
+    <section class="page" id="pagePlan">
+      <div class="page-scroll">
+
+        <div class="page-hero">
+          <div class="page-hero-title">📅 Study Planner</div>
+          <div class="page-hero-sub">Schedule your upcoming sessions.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Schedule a Session</div></div>
+          <div class="fg">
+            <label class="flbl">Subject</label>
+            <select class="fsel" id="planSubject">
+              <option value="">Choose subject...</option>
+              <option value="html">HTML</option>
+              <option value="css">CSS</option>
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="react">React</option>
+              <option value="nodejs">Node.js</option>
+              <option value="database">Database / SQL</option>
+              <option value="client">Client Project</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="flbl">Topic / Goal</label>
+            <input type="text" class="finp" id="planTopic" placeholder="e.g. Finish CSS module">
+          </div>
+          <div class="fg-row fg">
+            <div>
+              <label class="flbl">Date</label>
+              <input type="date" class="finp" id="planDate">
+            </div>
+            <div>
+              <label class="flbl">Target (min)</label>
+              <input type="number" class="finp" id="planDur" min="10" max="480" placeholder="60">
+            </div>
+          </div>
+          <div class="fg">
+            <label class="flbl">Priority</label>
+            <div class="priority-row" id="priorityRow">
+              <button class="pri-btn active" data-pri="low">Low</button>
+              <button class="pri-btn" data-pri="med">Medium</button>
+              <button class="pri-btn" data-pri="high">🔴 High</button>
+            </div>
+          </div>
+          <button class="btn btn-amber btn-full" id="btnAddPlan">Schedule It</button>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title">📌 Upcoming</div>
+            <div class="badge amber-b" id="planBadge">0 planned</div>
+          </div>
+          <div id="planList">
+            <div class="empty"><div class="empty-i">📅</div><div class="empty-t">Nothing scheduled yet!</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title">✅ Completed Plans</div>
+            <div class="badge green-b" id="planDoneBadge">0 done</div>
+          </div>
+          <div id="planDoneList">
+            <div class="empty"><div class="empty-t">No completed plans yet.</div></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── PAGE: ACHIEVEMENTS ── -->
+    <section class="page" id="pageAchieve">
+      <div class="page-scroll">
+
+        <div class="page-hero">
+          <div class="page-hero-title">🏆 Achievements</div>
+          <div class="page-hero-sub">Milestones you've unlocked.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title">Your Progress</div>
+            <div class="badge amber-b" id="achieveBadge">0 / 0</div>
+          </div>
+          <div class="achieve-prog-bar"><div class="achieve-prog-fill" id="achieveProgFill"></div></div>
+          <div class="achieve-grid" id="achieveGrid"></div>
+        </div>
+
+        <!-- Weekly Goals here -->
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title">🎯 Weekly Goals</div>
+            <div class="badge green-b" id="goalBadge">0/0</div>
+          </div>
+          <div class="goal-add">
+            <input type="text" class="goal-inp" id="goalInp" placeholder="Add a goal..." maxlength="80">
+            <button class="goal-add-btn" id="btnAddGoal">+</button>
+          </div>
+          <div class="goal-list" id="activeGoals">
+            <div class="empty"><div class="empty-i">✅</div><div class="empty-t">No goals yet. Add some!</div></div>
+          </div>
+          <div class="completed-toggle" id="compToggle" style="display:none;">
+            <span id="compToggleText">▾ Completed Goals</span>
+            <span class="badge green-b" id="compBadge">0</span>
+          </div>
+          <div id="completedSection" style="display:none;">
+            <div class="goal-list" id="completedGoals" style="margin-top:0.35rem;"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="pageHome">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-lbl">Home</span>
+    </button>
+    <button class="nav-btn" data-page="pageFlash">
+      <span class="nav-icon">🃏</span>
+      <span class="nav-lbl">Cards</span>
+    </button>
+    <button class="nav-btn" data-page="pagePlan">
+      <span class="nav-icon">📅</span>
+      <span class="nav-lbl">Planner</span>
+    </button>
+    <button class="nav-btn" data-page="pageAchieve">
+      <span class="nav-icon">🏆</span>
+      <span class="nav-lbl">Trophies</span>
+      <span class="nav-notif" id="navAchieveNotif" style="display:none;"></span>
+    </button>
+  </nav>
+
+</div><!-- /#app -->
+
+<!-- Toasts -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- Export Modal -->
+<div class="modal-bg" id="exportModal">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div class="modal-title">Export Data</div>
+      <button class="modal-close" data-close="exportModal">✕</button>
+    </div>
+    <button class="exp-opt" id="expJSON">
+      <span class="exp-ico">💾</span>
+      <div><div class="exp-nm">Backup as JSON</div><div class="exp-ds">Full backup — sessions, decks, plans, goals</div></div>
+    </button>
+    <button class="exp-opt" id="expCSV">
+      <span class="exp-ico">📊</span>
+      <div><div class="exp-nm">Sessions as CSV</div><div class="exp-ds">Open in Excel or Google Sheets</div></div>
+    </button>
+    <button class="exp-opt" id="expImportBtn">
+      <span class="exp-ico">📂</span>
+      <div><div class="exp-nm">Import JSON Backup</div><div class="exp-ds">Restore a previous backup file</div></div>
+    </button>
+    <input type="file" id="importFile" accept=".json" style="display:none;">
+  </div>
+</div>
+
+<!-- Report Modal -->
+<div class="modal-bg" id="reportModal">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div class="modal-title">Generate Report</div>
+      <button class="modal-close" data-close="reportModal">✕</button>
+    </div>
+    <p style="color:var(--text2);font-size:0.875rem;margin-bottom:1.25rem;">Generate a professional progress report.</p>
+    <button class="exp-opt" id="expPrint">
+      <span class="exp-ico">🖨️</span>
+      <div><div class="exp-nm">Print / Save as PDF</div><div class="exp-ds">Opens a print-ready page in your browser</div></div>
+    </button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.0/confetti.browser.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
