@@ -31,27 +31,53 @@
 
 ## 🚀 Getting Started
 
-### Option 1 — Open directly in browser
+### Option 1 — Just use the live app
+Visit directly — no setup needed:
 ```
-Just open index.html in any modern browser. No server needed.
+https://drunkenninjadoingogydaily-web.github.io/studyforge
 ```
 
-### Option 2 — Serve locally (recommended for development)
+### Option 2 — Clone and open locally
+**Step 1 — Install Git** (skip if you have it)
+→ https://git-scm.com/downloads
+
+**Step 2 — Clone the repo**
 ```bash
-# Python
-python -m http.server 8000
+git clone https://github.com/drunkenninjadoingogydaily-web/studyforge.git
+```
 
-# Node.js (npx)
+**Step 3 — Enter the folder**
+```bash
+cd studyforge
+```
+
+**Step 4 — Open it in your browser**
+```bash
+open index.html        # Mac
+xdg-open index.html    # Linux
+start index.html       # Windows
+```
+Or just double-click `index.html` in your file explorer. No server needed.
+
+### Option 3 — Clone and serve locally (for development)
+```bash
+git clone https://github.com/drunkenninjadoingogydaily-web/studyforge.git
+cd studyforge
+
+# Python (usually pre-installed on Mac/Linux)
+python3 -m http.server 8000
+
+# OR with Node.js
 npx serve .
 
-# Then visit: http://localhost:8000
+# Then open: http://localhost:8000
 ```
 
-### Option 3 — Deploy to GitHub Pages
-1. Push this repo to GitHub (see below)
-2. Go to **Settings → Pages**
-3. Source: **Deploy from branch → main → / (root)**
-4. Your app will be live at `https://yourusername.github.io/studyforge`
+### Option 4 — Fork and deploy your own copy
+1. Click **Fork** (top right of this page)
+2. Go to your fork → **Settings → Pages**
+3. Source: **Deploy from branch → main → / (root)** → **Save**
+4. Your copy goes live at `https://YOURUSERNAME.github.io/studyforge`
 
 ---
 
